@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOCTOR IN BOX - SVAJANA Diagnostic Centre</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a237e 50%, #0d47a1 100%);
+            padding: 25px 20px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+            animation: pulse 10s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-title {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .main-title i {
+            margin-right: 12px;
+            color: #4fc3f7;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .subtitle i {
+            margin: 0 8px;
+            color: #4fc3f7;
+        }
+
+        .centre-name {
+            font-size: 16px;
+            font-weight: 400;
+            opacity: 0.7;
+            margin-top: 8px;
+            letter-spacing: 1px;
+        }
+
+        .centre-name i {
+            margin-right: 8px;
+            color: #4fc3f7;
+        }
+
+        .centre-select {
+            margin-top: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .centre-select select {
+            border: none;
+            border-radius: 8px;
+            padding: 10px 12px;
+            background: rgba(255,255,255,0.18);
+            color: white;
+            min-width: 220px;
+        }
+
+        .centre-select select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(255,255,255,0.18);
+        }
+
+        .divider {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #4fc3f7, #1a237e, #4fc3f7);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .header .stats {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        .header .stats span {
+            background: rgba(255,255,255,0.08);
+            padding: 6px 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+        }
+
+        .header .stats span:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+
+        /* ========== CONTAINER ========== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ========== SEARCH SECTION ========== */
+        .search-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .search-box-wrapper {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 14px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #1a237e;
+            box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.1);
+        }
+
+        .search-input::placeholder { color: #999; }
+
+        .filter-select {
+            padding: 14px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+            cursor: pointer;
+            min-width: 150px;
+        }
+
+        .btn {
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-danger { background: #dc3545; color: white; }
+        .btn-danger:hover { background: #c82333; transform: translateY(-2px); }
+        .btn-success { background: #28a745; color: white; }
+        .btn-success:hover { background: #218838; transform: translateY(-2px); }
+        .btn-info { background: #17a2b8; color: white; }
+        .btn-info:hover { background: #138496; transform: translateY(-2px); }
+        .btn-primary { background: #1a237e; color: white; }
+        .btn-primary:hover { background: #0d47a1; transform: translateY(-2px); }
+
+        .quick-buttons {
+            margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .quick-buttons .label { 
+            font-weight: 600; 
+            color: #555; 
+            margin-right: 5px;
+            font-size: 14px;
+        }
+
+        .category-dropdown {
+            margin-top: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .category-dropdown .label {
+            font-weight: 600;
+            color: #555;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .category-dropdown select {
+            min-width: 220px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .category-dropdown select:focus {
+            outline: none;
+            border-color: #1a237e;
+            box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.1);
+        }
+
+        .quick-btn {
+            padding: 6px 15px;
+            border: 1px solid #1a237e;
+            border-radius: 20px;
+            background: white;
+            color: #1a237e;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .quick-btn:hover { 
+            background: #1a237e; 
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .quick-btn.active { background: #1a237e; color: white; }
+
+        .quick-btn-showall {
+            background: #1a237e;
+            color: white;
+            padding: 6px 18px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .quick-btn-showall:hover {
+            background: #0d47a1;
+            transform: translateY(-2px);
+        }
+
+        /* ========== RESULTS ========== */
+        .results-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f2f5;
+        }
+
+        .results-count { 
+            font-size: 18px; 
+            font-weight: 600; 
+            color: #333; 
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .status-badge.confirmed {
+            background: #10b981;
+        }
+        .status-badge.cancelled {
+            background: #ef4444;
+        }
+        .status-text {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #f8fafc;
+            color: #475569;
+            font-weight: 700;
+        }
+
+        .results-count .highlight { 
+            color: #1a237e; 
+        }
+
+        .results-actions { 
+            display: flex; 
+            gap: 10px; 
+            flex-wrap: wrap; 
+        }
+
+        .table-wrapper { 
+            overflow-x: auto; 
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        thead {
+            background: #1a237e;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        thead th {
+            padding: 12px 15px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #f0f2f5;
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover { background: #f8f9fa; }
+        tbody td { padding: 12px 15px; }
+
+        .price { 
+            font-weight: 700; 
+            color: #28a745; 
+            font-size: 16px; 
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 20px;
+            background: #e3f2fd;
+            color: #0d47a1;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .sno { 
+            color: #999; 
+            font-weight: 600; 
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 50px 20px;
+            color: #666;
+        }
+
+        .no-results i { font-size: 48px; color: #ffc107; margin-bottom: 15px; }
+        .no-results h3 { font-size: 24px; margin-bottom: 10px; }
+
+        .loading {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+
+        .loading i { font-size: 30px; animation: spin 1s linear infinite; }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ========== PAGINATION ========== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .pagination button {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pagination button:hover { 
+            background: #1a237e; 
+            color: white; 
+        }
+
+        .pagination button.active { 
+            background: #1a237e; 
+            color: white; 
+        }
+
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ========== MODAL ========== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal {
+            width: min(680px, 100%);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .modal h2 {
+            margin-bottom: 14px;
+            color: #1a237e;
+        }
+
+        .modal .modal-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: transparent;
+            border: none;
+            color: #555;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .modal p { line-height: 1.65; margin-bottom: 14px; }
+
+        .modal .modal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .modal .modal-grid div {
+            background: #f8f9fa;
+            padding: 14px;
+            border-radius: 10px;
+        }
+
+        .modal label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .modal input,
+        .modal select,
+        .modal textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #d7d7d7;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .modal textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .modal .modal-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .modal .modal-actions .btn {
+            flex: 1 1 auto;
+        }
+
+        .btn-sm {
+            padding: 10px 16px;
+            font-size: 14px;
+        }
+
+        .booking-result {
+            margin-top: 18px;
+            padding: 16px;
+            background: #eef4ff;
+            border-radius: 10px;
+            border: 1px solid #c5d7ff;
+        }
+
+        .booking-result textarea {
+            background: #fff;
+        }
+
+        /* ========== TOAST ========== */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.success { background: #28a745; }
+        .toast.error { background: #dc3545; }
+        .toast.info { background: #17a2b8; }
+
+        /* ========== STATS CONTAINER ========== */
+        .stats-container {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stats-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .stats-card .number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a237e;
+        }
+
+        .stats-card .label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .main-title { font-size: 28px; }
+            .subtitle { font-size: 14px; letter-spacing: 2px; }
+            .header .stats { gap: 10px; font-size: 12px; }
+            .header .stats span { padding: 4px 12px; }
+            
+            .search-box-wrapper { flex-direction: column; }
+            .search-input, .filter-select, .btn { width: 100%; }
+            
+            .results-header { flex-direction: column; gap: 10px; align-items: flex-start; }
+            .results-actions { width: 100%; }
+            .results-actions .btn { flex: 1; justify-content: center; }
+            
+            table { font-size: 12px; }
+            thead th, tbody td { padding: 8px 10px; }
+            
+            .table-wrapper { max-height: 400px; }
+        }
+
+        @media (max-width: 480px) {
+            .header { padding: 15px; }
+            .main-title { font-size: 22px; }
+            .container { padding: 10px; }
+            .search-section, .results-section { padding: 15px; }
+            .quick-btn { font-size: 11px; padding: 4px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- HEADER WITH BRANDING                          -->
+    <!-- ============================================ -->
+    <header class="header">
+        <div class="header-content">
+            <div class="main-title">
+                <i class="fas fa-stethoscope"></i> DOCTOR IN BOX
+            </div>
+            <div class="subtitle">
+                <i class="fas fa-cloud"></i> VISYS CLOUD TECHNOLOGY <i class="fas fa-cloud"></i>
+            </div>
+            <div class="divider"></div>
+            <div class="centre-name">
+                <i class="fas fa-hospital"></i> <span id="centreNameLabel">SVAJANA Diagnostic Centre</span>
+            </div>
+            <div class="centre-select">
+                <label for="centreSelect"><i class="fas fa-building"></i> Select Centre</label>
+                <select id="centreSelect">
+                    <option value="svajana">SVAJANA Diagnostic Centre</option>
+                    <option value="sprint">Sprint Diagnostics</option>
+                </select>
+            </div>
+            <div class="stats">
+                <span><i class="fas fa-flask"></i> <span id="totalTests">0</span> Tests</span>
+                <span><i class="fas fa-tags"></i> <span id="totalCategories">0</span> Categories</span>
+                <span><i class="fas fa-rupee-sign"></i> <span id="priceRange">₹0 - ₹0</span></span>
+                <span><i class="fas fa-calculator"></i> <span id="avgPrice">₹0</span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- MAIN CONTENT                                 -->
+    <!-- ============================================ -->
+    <div class="container">
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-box-wrapper">
+                <input type="text" id="searchInput" class="search-input" 
+                       placeholder="🔍 Type any test name, price, or category... (e.g., TSH, MRI, Blood, 200)" autofocus>
+                <select id="priceFilter" class="filter-select">
+                    <option value="all">💰 All Prices</option>
+                    <option value="under500">Under ₹500</option>
+                    <option value="500-1000">₹500 - ₹1,000</option>
+                    <option value="1000-5000">₹1,000 - ₹5,000</option>
+                    <option value="over5000">Over ₹5,000</option>
+                </select>
+                <button id="clearBtn" class="btn btn-danger"><i class="fas fa-times"></i> Clear</button>
+            </div>
+
+            <div class="quick-buttons">
+                <span class="label">⚡ Quick Search:</span>
+                <button class="quick-btn-showall" data-search="all">📋 Show All</button>
+                <button class="quick-btn" data-search="TSH">TSH</button>
+                <button class="quick-btn" data-search="MRI">MRI</button>
+                <button class="quick-btn" data-search="Blood">Blood</button>
+                <button class="quick-btn" data-search="X-Ray">X-Ray</button>
+                <button class="quick-btn" data-search="CT">CT</button>
+                <button class="quick-btn" data-search="ECG">ECG</button>
+                <button class="quick-btn" data-search="CBC">CBC</button>
+                <button class="quick-btn" data-search="LFT">LFT</button>
+                <button class="quick-btn" data-search="KFT">KFT</button>
+            </div>
+            <div class="category-dropdown">
+                <label for="categoryFilterSelect" class="label">📂 Category</label>
+                <select id="categoryFilterSelect" class="filter-select">
+                    <option value="all">All Categories</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section">
+            <div class="results-header">
+                <div class="results-count">
+                    <span id="resultsText">📋 Loading tests...</span>
+                </div>
+                <div class="results-actions">
+                    <button id="exportBtn" class="btn btn-success">
+                        <i class="fas fa-file-export"></i> Export CSV
+                    </button>
+                    <button id="statsBtn" class="btn btn-info">
+                        <i class="fas fa-chart-line"></i> Dashboard
+                    </button>
+                    <button id="packageBtn" class="btn btn-primary">
+                        <i class="fas fa-box"></i> Create Package
+                    </button>
+                </div>
+            </div>
+            
+            <div id="resultsContainer">
+                <div class="loading">
+                    <i class="fas fa-spinner"></i>
+                    <p>Loading tests...</p>
+                </div>
+            </div>
+            
+            <div id="paginationContainer" class="pagination"></div>
+        </div>
+
+        <div id="packageSection" class="results-section" style="margin-top:20px;">
+            <div class="results-header">
+                <div class="results-count">
+                    <span id="packageHeader">Custom Packages</span>
+                </div>
+                <div class="results-actions">
+                    <button id="exportPackagesBtn" class="btn btn-success">
+                        <i class="fas fa-file-export"></i> Export Packages
+                    </button>
+                </div>
+            </div>
+            <div id="packageList" style="min-height:130px; padding:14px;"></div>
+        </div>
+
+        <div id="transactionSection" class="results-section" style="margin-top:20px;">
+            <div class="results-header">
+                <div class="results-count">
+                    <span id="transactionHeader">Booking Transactions</span>
+                </div>
+                <div class="results-actions">
+                    <button id="exportTransactionsBtn" class="btn btn-success">
+                        <i class="fas fa-file-export"></i> Export Bookings
+                    </button>
+                </div>
+            </div>
+            <div id="transactionList" style="min-height:130px; padding:14px;"></div>
+        </div>
+
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="modal-backdrop" aria-hidden="true">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('detailModal')">×</button>
+            <h2>Test Details</h2>
+            <div id="detailContent"></div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="openBookingModal()">Book This Test</button>
+                <button class="btn btn-danger" onclick="closeModal('detailModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal-backdrop" aria-hidden="true">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('bookingModal')">×</button>
+            <h2>Book Test Appointment</h2>
+            <div id="bookingTestInfo" style="margin-bottom:18px;color:#444;font-size:15px;"></div>
+
+            <label for="patientName">Patient Name</label>
+            <input id="patientName" type="text" placeholder="Enter patient name" />
+
+            <label for="patientPhone">Phone Number</label>
+            <input id="patientPhone" type="tel" placeholder="Enter phone number" />
+
+            <label for="patientAddress">Address</label>
+            <input id="patientAddress" type="text" placeholder="Enter address" />
+
+            <label for="patientEmail">Email ID</label>
+            <input id="patientEmail" type="email" placeholder="Enter email address" />
+
+            <label for="patientNotes">Additional booking notes</label>
+            <textarea id="patientNotes" placeholder="Notes: more tests required, package preference, patient requests, etc."></textarea>
+
+            <label for="preferredTime">Preferred Sample Collection Time</label>
+            <select id="preferredTime">
+                <option value="">Select available time</option>
+                <option value="08:00 AM - 10:00 AM">08:00 AM - 10:00 AM</option>
+                <option value="10:00 AM - 12:00 PM">10:00 AM - 12:00 PM</option>
+                <option value="12:00 PM - 02:00 PM">12:00 PM - 02:00 PM</option>
+                <option value="02:00 PM - 04:00 PM">02:00 PM - 04:00 PM</option>
+                <option value="04:00 PM - 06:00 PM">04:00 PM - 06:00 PM</option>
+            </select>
+
+            <div class="modal-actions">
+                <button class="btn btn-success" onclick="submitBooking()">Create WhatsApp Message</button>
+                <button class="btn btn-danger" onclick="closeModal('bookingModal')">Cancel</button>
+            </div>
+
+            <div id="bookingResult" class="booking-result" style="display:none;">
+                <strong>Send this to your WhatsApp team:</strong>
+                <textarea id="whatsappMessage" readonly></textarea>
+                <div class="modal-actions" style="margin-top:12px;">
+                    <button class="btn btn-primary" onclick="copyBookingMessage()">Copy Message</button>
+                    <button class="btn btn-info" onclick="openWhatsApp()">Open WhatsApp</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Package Modal -->
+    <div id="packageModal" class="modal-backdrop" aria-hidden="true">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('packageModal')">×</button>
+            <h2 id="packageModalTitle">Create Custom Package</h2>
+            <label for="packageName">Package Name</label>
+            <input id="packageName" type="text" placeholder="E.g. BP + Sugar + Advanced Panel" />
+
+            <label for="packagePrice">Package Price</label>
+            <input id="packagePrice" type="number" placeholder="Enter package price" min="0" />
+
+            <label for="packageTests">Included Tests</label>
+            <textarea id="packageTests" placeholder="List included tests separated by commas, e.g. BP, Sugar, CBC, Lipid Profile"></textarea>
+
+            <label for="packageNotes">Additional package details</label>
+            <textarea id="packageNotes" placeholder="Enter package details or special instructions..."></textarea>
+
+            <div class="modal-actions">
+                <button id="packageSaveBtn" class="btn btn-success" onclick="submitPackage()">Save Package</button>
+                <button class="btn btn-danger" onclick="closeModal('packageModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- ============================================ -->
+    <!-- JAVASCRIPT                                   -->
+    <!-- ============================================ -->
+    <script src="data.js"></script>
+    <script src="sprint_data.js"></script>
+    <script>
+        console.log('✅ DOCTOR IN BOX - SVAJANA Diagnostic Centre Loaded');
+        console.log(`📊 Total Tests: ${testData.length}`);
+
+        // ============================================
+        // STATE
+        // ============================================
+        let currentResults = testData;
+        let currentPage = 1;
+        let selectedTest = null;
+        const itemsPerPage = 50;
+
+        // ============================================
+        // DOM ELEMENTS
+        // ============================================
+        const searchInput = document.getElementById('searchInput');
+        const priceFilterEl = document.getElementById('priceFilter');
+        const clearBtn = document.getElementById('clearBtn');
+        const exportBtn = document.getElementById('exportBtn');
+        const statsBtn = document.getElementById('statsBtn');
+        const packageBtn = document.getElementById('packageBtn');
+        const exportPackagesBtn = document.getElementById('exportPackagesBtn');
+        const exportTransactionsBtn = document.getElementById('exportTransactionsBtn');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const resultsText = document.getElementById('resultsText');
+        const paginationContainer = document.getElementById('paginationContainer');
+        const packageList = document.getElementById('packageList');
+        const transactionList = document.getElementById('transactionList');
+        const centreSelect = document.getElementById('centreSelect');
+        const centreNameLabel = document.getElementById('centreNameLabel');
+        const categoryFilterSelect = document.getElementById('categoryFilterSelect');
+
+        let packageData = [];
+        let transactionData = [];
+        let selectedBooking = null;
+        let editingPackageIndex = null;
+        let activeCentre = 'svajana';
+        let activeData = testData;
+
+        // ============================================
+        // FUNCTIONS
+        // ============================================
+        function formatPrice(price) {
+            return '₹' + price.toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+        }
+
+        function getCategoryBadge(category) {
+            const colors = {
+                'Hematology': '#e3f2fd', 'Endocrinology': '#f3e5f5', 'Cardiology': '#fce4ec',
+                'Diabetes': '#fff3e0', 'Nutrition': '#e8f5e9', 'Hepatology': '#f1f8e9',
+                'Nephrology': '#e0f7fa', 'Urinalysis': '#f9fbe7', 'Radiology': '#efebe9',
+                'Molecular Biology': '#fbe9e7', 'Serology': '#e8eaf6', 'Biochemistry': '#e0f2f1',
+                'Microbiology': '#f3e5f5', 'Pulmonary': '#fce4ec'
+            };
+            return `<span class="category-badge" style="background:${colors[category] || '#e3f2fd'}">${category}</span>`;
+        }
+
+        function updateStats() {
+            const total = activeData.length;
+            const categories = new Set(activeData.map(item => item.category));
+            const prices = activeData.map(item => item.price);
+            const min = Math.min(...prices);
+            const max = Math.max(...prices);
+            const avg = prices.reduce((a, b) => a + b, 0) / prices.length;
+            
+            document.getElementById('totalTests').textContent = total;
+            document.getElementById('totalCategories').textContent = categories.size;
+            document.getElementById('priceRange').textContent = `${formatPrice(min)} - ${formatPrice(max)}`;
+            document.getElementById('avgPrice').textContent = formatPrice(avg);
+        }
+
+        function performSearch() {
+            const query = searchInput.value.toLowerCase().trim();
+            const filter = priceFilterEl.value;
+            const category = categoryFilterSelect ? categoryFilterSelect.value : 'all';
+            
+            let results = activeData;
+            
+            // Apply text search
+            if (query) {
+                const words = query.split(/\s+/);
+                results = results.filter(item => {
+                    const searchText = (`${item.sno} ${item.name} ${item.category} ${item.price}`).toLowerCase();
+                    return words.every(word => searchText.includes(word));
+                });
+            }
+            
+            // Apply category filter
+            if (category && category !== 'all') {
+                results = results.filter(item => item.category === category);
+            }
+            
+            // Apply price filter
+            if (filter === 'under500') {
+                results = results.filter(item => item.price < 500);
+            } else if (filter === '500-1000') {
+                results = results.filter(item => item.price >= 500 && item.price < 1000);
+            } else if (filter === '1000-5000') {
+                results = results.filter(item => item.price >= 1000 && item.price < 5000);
+            } else if (filter === 'over5000') {
+                results = results.filter(item => item.price >= 5000);
+            }
+            
+            currentResults = results;
+            currentPage = 1;
+            renderResults(results);
+            updateResultsCount(results, query);
+            renderPagination(results);
+        }
+
+        function renderResults(results) {
+            if (results.length === 0) {
+                resultsContainer.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <h3>No Tests Found</h3>
+                        <p>Try different keywords or check the spelling</p>
+                        <p style="font-size:14px;color:#999;margin-top:10px;">💡 Try: TSH, MRI, Blood, X-Ray, CT, ECG</p>
+                    </div>
+                `;
+                paginationContainer.innerHTML = '';
+                return;
+            }
+            
+            // Pagination
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = Math.min(start + itemsPerPage, results.length);
+            const pageResults = results.slice(start, end);
+            
+            let html = `<div class="table-wrapper"><table><thead><tr>
+                <th>#</th><th>Test Name</th><th>Category</th><th>Price</th><th>Actions</th>
+            </tr></thead><tbody>`;
+            
+            pageResults.forEach(item => {
+                html += `
+                            <tr>
+                        <td class="sno">${item.sno}</td>
+                        <td><strong>${item.name}</strong></td>
+                        <td>${getCategoryBadge(item.category)}</td>
+                        <td class="price">${formatPrice(item.price)}</td>
+                        <td><button class="btn btn-info btn-sm" onclick="openDetailModal(${item.sno})">View Details</button></td>
+                    </tr>
+                `;
+            });
+            
+            html += `</tbody></table></div>`;
+            
+            // Summary for small result sets
+            if (results.length <= 20) {
+                const totalPrice = results.reduce((sum, item) => sum + item.price, 0);
+                const avgPrice = totalPrice / results.length;
+                const minPrice = Math.min(...results.map(item => item.price));
+                const maxPrice = Math.max(...results.map(item => item.price));
+                const categories = new Set(results.map(item => item.category)).size;
+                
+                html += `
+                    <div style="margin-top:20px;padding:15px;background:#f8f9fa;border-radius:8px;">
+                        <strong>📊 Summary:</strong><br>
+                        • Total: ${results.length} tests<br>
+                        • Price Range: ${formatPrice(minPrice)} - ${formatPrice(maxPrice)}<br>
+                        • Average: ${formatPrice(avgPrice)}<br>
+                        • Categories: ${categories}
+                    </div>
+                `;
+            }
+            
+            // Show page info
+            if (results.length > itemsPerPage) {
+                html += `
+                    <div style="margin-top:15px;padding:10px;background:#e8eaf6;border-radius:8px;text-align:center;font-size:14px;color:#333;">
+                        Showing ${start + 1} - ${end} of ${results.length} tests
+                    </div>
+                `;
+            }
+            
+            resultsContainer.innerHTML = html;
+        }
+
+        function renderPagination(results) {
+            const totalPages = Math.ceil(results.length / itemsPerPage);
+            
+            if (totalPages <= 1) {
+                paginationContainer.innerHTML = '';
+                return;
+            }
+            
+            let html = '';
+            
+            // Previous button
+            html += `<button onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
+                <i class="fas fa-chevron-left"></i>
+            </button>`;
+            
+            // Page numbers
+            let startPage = Math.max(1, currentPage - 2);
+            let endPage = Math.min(totalPages, currentPage + 2);
+            
+            if (startPage > 1) {
+                html += `<button onclick="changePage(1)">1</button>`;
+                if (startPage > 2) html += `<span style="padding:0 5px;">...</span>`;
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                html += `<button onclick="changePage(${i})" class="${i === currentPage ? 'active' : ''}">${i}</button>`;
+            }
+            
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) html += `<span style="padding:0 5px;">...</span>`;
+                html += `<button onclick="changePage(${totalPages})">${totalPages}</button>`;
+            }
+            
+            // Next button
+            html += `<button onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>
+                <i class="fas fa-chevron-right"></i>
+            </button>`;
+            
+            paginationContainer.innerHTML = html;
+        }
+
+        function changePage(page) {
+            const totalPages = Math.ceil(currentResults.length / itemsPerPage);
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            renderResults(currentResults);
+            renderPagination(currentResults);
+            window.scrollTo({ top: document.querySelector('.results-section').offsetTop - 20, behavior: 'smooth' });
+        }
+
+        function updateResultsCount(results, query) {
+            const total = testData.length;
+            if (query) {
+                resultsText.innerHTML = `✅ Found <span class="highlight">${results.length}</span> tests for "<strong>${query}</strong>" out of ${total}`;
+            } else {
+                const filter = priceFilterEl.value;
+                let label = 'Showing all';
+                if (filter === 'under500') label = 'Showing under ₹500';
+                else if (filter === '500-1000') label = 'Showing ₹500-₹1,000';
+                else if (filter === '1000-5000') label = 'Showing ₹1,000-₹5,000';
+                else if (filter === 'over5000') label = 'Showing over ₹5,000';
+                resultsText.innerHTML = `📋 ${label} <span class="highlight">${results.length}</span> of ${total} tests`;
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function renderCategoryFilters() {
+            if (!categoryFilterSelect) return;
+            const categories = [...new Set(activeData.map(item => item.category))].sort();
+            categoryFilterSelect.innerHTML = '<option value="all">All Categories</option>' + categories
+                .map(category => `<option value="${category}">${category}</option>`)
+                .join('');
+            categoryFilterSelect.addEventListener('change', () => {
+                performSearch();
+            });
+        }
+
+        function exportResults() {
+            if (currentResults.length === 0) {
+                showToast('No results to export', 'error');
+                return;
+            }
+            
+            let csv = 'S.No,Test Name,Category,Price\n';
+            currentResults.forEach(item => {
+                csv += `${item.sno},"${item.name}","${item.category}",${item.price}\n`;
+            });
+            
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `SVAJANA_tests_${new Date().toISOString().slice(0,10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`Exported ${currentResults.length} results to CSV`, 'success');
+        }
+
+        function showStatistics() {
+            const total = testData.length;
+            const categories = new Set(testData.map(item => item.category));
+            const prices = testData.map(item => item.price);
+            const avg = prices.reduce((a, b) => a + b, 0) / prices.length;
+            const min = Math.min(...prices);
+            const max = Math.max(...prices);
+            
+            const categoryCounts = {};
+            testData.forEach(item => {
+                categoryCounts[item.category] = (categoryCounts[item.category] || 0) + 1;
+            });
+            const sortedCategories = Object.entries(categoryCounts)
+                .sort((a, b) => b[1] - a[1]).slice(0, 10);
+            
+            let catHtml = sortedCategories.map(([cat, count]) => 
+                `<li style="margin:5px 0;">${cat}: ${count} tests</li>`
+            ).join('');
+            
+            const statsHtml = `
+                <div class="stats-container">
+                    <h3 style="color:#1a237e;margin-bottom:15px;">📊 SVAJANA Diagnostic Centre - Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stats-card">
+                            <div class="number">${total}</div>
+                            <div class="label">Total Tests</div>
+                        </div>
+                        <div class="stats-card">
+                            <div class="number">${categories.size}</div>
+                            <div class="label">Categories</div>
+                        </div>
+                        <div class="stats-card">
+                            <div class="number" style="color:#28a745;">${formatPrice(avg)}</div>
+                            <div class="label">Average Price</div>
+                        </div>
+                        <div class="stats-card">
+                            <div class="number" style="color:#dc3545;">${formatPrice(max)}</div>
+                            <div class="label">Highest Price</div>
+                        </div>
+                    </div>
+                    <div style="background:white;padding:15px;border-radius:8px;">
+                        <strong>📂 Top Categories:</strong>
+                        <ul style="margin-top:10px;list-style:none;padding:0;">${catHtml}</ul>
+                    </div>
+                </div>
+            `;
+            
+            const existingStats = document.getElementById('statsContainer');
+            if (existingStats) existingStats.remove();
+            
+            const container = document.createElement('div');
+            container.id = 'statsContainer';
+            container.innerHTML = statsHtml;
+            resultsContainer.appendChild(container);
+            container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast('Statistics loaded!', 'info');
+        }
+
+        // ============================================
+        // EVENT LISTENERS
+        // ============================================
+        searchInput.addEventListener('input', performSearch);
+        priceFilterEl.addEventListener('change', performSearch);
+        
+        clearBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            priceFilterEl.value = 'all';
+            if (categoryFilterSelect) categoryFilterSelect.value = 'all';
+            performSearch();
+            searchInput.focus();
+            showToast('All filters cleared', 'info');
+        });
+        
+        document.querySelectorAll('.quick-btn, .quick-btn-showall').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const search = btn.dataset.search;
+                if (search === 'all') {
+                    searchInput.value = '';
+                    priceFilterEl.value = 'all';
+                    performSearch();
+                    searchInput.focus();
+                    showToast('Showing all tests', 'info');
+                } else {
+                    searchInput.value = search;
+                    performSearch();
+                    searchInput.focus();
+                }
+            });
+        });
+        
+        exportBtn.addEventListener('click', exportResults);
+        statsBtn.addEventListener('click', () => {
+            window.location.href = 'dashboard.html';
+        });
+        packageBtn.addEventListener('click', openPackageModal);
+        exportPackagesBtn.addEventListener('click', exportPackages);
+        exportTransactionsBtn.addEventListener('click', exportTransactions);
+
+        function openDetailModal(sno) {
+            const test = testData.find(item => item.sno === sno);
+            if (!test) return;
+            selectedBooking = { type: 'test', item: test };
+            const detailContent = document.getElementById('detailContent');
+            const detailLines = [];
+            detailLines.push(`<p><strong>Test Name:</strong> ${test.name}</p>`);
+            detailLines.push(`<p><strong>Category:</strong> ${test.category}</p>`);
+            detailLines.push(`<p><strong>Price:</strong> ${formatPrice(test.price)}</p>`);
+            if (test.description) {
+                detailLines.push(`<p><strong>Description:</strong> ${test.description}</p>`);
+            }
+            if (test.sampleType) {
+                detailLines.push(`<p><strong>Sample Type:</strong> ${test.sampleType}</p>`);
+            }
+            if (test.duration) {
+                detailLines.push(`<p><strong>Result Time:</strong> ${test.duration}</p>`);
+            }
+            if (test.preparation) {
+                detailLines.push(`<p><strong>Preparation:</strong> ${test.preparation}</p>`);
+            }
+            detailLines.push(`<div class="modal-grid">
+                <div><strong>S.No:</strong><br>${test.sno}</div>
+                <div><strong>Price:</strong><br>${formatPrice(test.price)}</div>
+            </div>`);
+            detailContent.innerHTML = detailLines.join('');
+            openModal('detailModal');
+        }
+
+        function openBookingModal() {
+            if (!selectedBooking) {
+                showToast('Please select a test or package first', 'error');
+                return;
+            }
+            const itemLabel = selectedBooking.type === 'package' ? 'Package' : 'Test';
+            const itemName = selectedBooking.item.name;
+            const price = selectedBooking.item.price;
+            const category = selectedBooking.type === 'package' ? 'Custom Package' : selectedBooking.item.category;
+            document.getElementById('bookingTestInfo').innerHTML = `${itemLabel}: <strong>${itemName}</strong><br>Category: <strong>${category}</strong><br>Price: <strong>${formatPrice(price)}</strong>`;
+            document.getElementById('patientName').value = '';
+            document.getElementById('patientPhone').value = '';
+            document.getElementById('patientAddress').value = '';
+            document.getElementById('patientEmail').value = '';
+            document.getElementById('patientNotes').value = '';
+            document.getElementById('preferredTime').value = '';
+            document.getElementById('bookingResult').style.display = 'none';
+            document.getElementById('whatsappMessage').value = '';
+            closeModal('detailModal');
+            openModal('bookingModal');
+        }
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        function submitBooking() {
+            const name = document.getElementById('patientName').value.trim();
+            const phone = document.getElementById('patientPhone').value.trim();
+            const address = document.getElementById('patientAddress').value.trim();
+            const email = document.getElementById('patientEmail').value.trim();
+            const notes = document.getElementById('patientNotes').value.trim();
+            const time = document.getElementById('preferredTime').value;
+
+            if (!selectedBooking) {
+                showToast('No booking item selected', 'error');
+                return;
+            }
+            if (!name || !phone || !address || !email || !time) {
+                showToast('Please fill all booking fields', 'error');
+                return;
+            }
+
+            const itemLabel = selectedBooking.type === 'package' ? 'Package' : 'Test';
+            const itemName = selectedBooking.item.name;
+            const itemCategory = selectedBooking.type === 'package' ? 'Custom Package' : selectedBooking.item.category;
+            const itemPrice = selectedBooking.item.price;
+            const summaryValue = selectedBooking.type === 'package' ? selectedBooking.item.tests : selectedBooking.item.category;
+            const selectedCentre = centreNameLabel ? centreNameLabel.textContent.trim() : 'SVAJANA Diagnostic Centre';
+
+            const message = `*New Booking Request*\n\n` +
+                `*Patient Name:* ${name}\n` +
+                `*Phone:* ${phone}\n` +
+                `*Email:* ${email}\n` +
+                `*Address:* ${address}\n` +
+                `*Preferred Time:* ${time}\n` +
+                (notes ? `*Additional Notes:* ${notes}\n` : '') +
+                `\n*${itemLabel}:* ${itemName}\n` +
+                `*Category:* ${itemCategory}\n` +
+                `*Price:* ${formatPrice(itemPrice)}\n` +
+                (selectedBooking.type === 'package' ? `*Included Tests:* ${selectedBooking.item.tests}\n` : '') +
+                `*Status:* Confirm price and schedule sample collection.\n` +
+                `*Diagnostic Centre:* ${selectedCentre}`;
+
+            const whatsappTextarea = document.getElementById('whatsappMessage');
+            whatsappTextarea.value = message;
+            document.getElementById('bookingResult').style.display = 'block';
+
+            const transaction = {
+                date: new Date().toLocaleString('en-IN'),
+                centre: selectedCentre,
+                patientName: name,
+                phone,
+                email,
+                address,
+                preferredTime: time,
+                notes,
+                itemType: itemLabel,
+                itemName,
+                category: itemCategory,
+                price: itemPrice,
+                status: 'Confirmed',
+                summary: summaryValue
+            };
+            transactionData.push(transaction);
+            saveTransactions();
+            renderTransactionList();
+            showToast('Booking transaction saved and message ready.', 'success');
+        }
+
+        function copyBookingMessage() {
+            const whatsappTextarea = document.getElementById('whatsappMessage');
+            whatsappTextarea.select();
+            whatsappTextarea.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(whatsappTextarea.value)
+                .then(() => showToast('Message copied to clipboard', 'success'))
+                .catch(() => showToast('Could not copy text automatically. Please copy manually.', 'error'));
+        }
+
+        function openWhatsApp() {
+            const text = encodeURIComponent(document.getElementById('whatsappMessage').value);
+            if (!text) {
+                showToast('Create the message before opening WhatsApp', 'error');
+                return;
+            }
+            const phoneNumber = ''; // optional: set team number if available
+            const isMobile = /Android|iPhone|iPad|iPod|IEMobile|Mobile/i.test(navigator.userAgent);
+            const whatsappUrl = phoneNumber
+                ? `https://wa.me/${phoneNumber}?text=${text}`
+                : isMobile
+                    ? `whatsapp://send?text=${text}`
+                    : `https://web.whatsapp.com/send?text=${text}`;
+            window.location.href = whatsappUrl;
+        }
+
+        function loadPackages() {
+            try {
+                const saved = localStorage.getItem('customPackages');
+                if (saved) {
+                    packageData = JSON.parse(saved);
+                }
+            } catch {
+                packageData = [];
+            }
+            renderPackageList();
+        }
+
+        function setCentre(centre) {
+            activeCentre = centre;
+            activeData = centre === 'sprint' ? sprintData : testData;
+            centreNameLabel.textContent = centre === 'sprint' ? 'Sprint Diagnostics' : 'SVAJANA Diagnostic Centre';
+            searchInput.value = '';
+            priceFilterEl.value = 'all';
+            document.querySelectorAll('.category-chip').forEach(c => c.classList.remove('active'));
+            updateStats();
+            renderCategoryFilters();
+            performSearch();
+        }
+
+        function savePackages() {
+            localStorage.setItem('customPackages', JSON.stringify(packageData));
+        }
+
+        function renderPackageList() {
+            if (!packageData.length) {
+                packageList.innerHTML = `<div class="no-results"><i class="fas fa-box"></i><h3>No packages created yet</h3><p>Create a package and export it to Excel.</p></div>`;
+                return;
+            }
+
+            let html = `<div class="table-wrapper"><table><thead><tr><th>Package</th><th>Price</th><th>Tests Included</th><th>Actions</th></tr></thead><tbody>`;
+            packageData.forEach((pkg, index) => {
+                html += `
+                    <tr>
+                        <td><strong>${pkg.name}</strong><div style="color:#444;font-size:13px;margin-top:6px;">${pkg.notes || 'No extra details'}</div></td>
+                        <td class="price">${formatPrice(pkg.price)}</td>
+                        <td>${pkg.tests}</td>
+                        <td>
+                            <button class="btn btn-info btn-sm" onclick="openPackageBooking(${index})">Book</button>
+                            <button class="btn btn-primary btn-sm" onclick="copyPackageText(${index})">Copy</button>
+                            <button class="btn btn-warning btn-sm" onclick="editPackage(${index})">Edit</button>
+                            <button class="btn btn-danger btn-sm" onclick="deletePackage(${index})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            html += `</tbody></table></div>`;
+            packageList.innerHTML = html;
+        }
+
+        function openPackageBooking(index) {
+            const pkg = packageData[index];
+            if (!pkg) {
+                showToast('Package not found', 'error');
+                return;
+            }
+            selectedBooking = { type: 'package', item: pkg };
+            openBookingModal();
+        }
+
+        function editPackage(index) {
+            const pkg = packageData[index];
+            if (!pkg) {
+                showToast('Package not found', 'error');
+                return;
+            }
+            editingPackageIndex = index;
+            document.getElementById('packageModalTitle').textContent = 'Edit Custom Package';
+            document.getElementById('packageSaveBtn').textContent = 'Update Package';
+            document.getElementById('packageName').value = pkg.name;
+            document.getElementById('packagePrice').value = pkg.price;
+            document.getElementById('packageTests').value = pkg.tests;
+            document.getElementById('packageNotes').value = pkg.notes || '';
+            openModal('packageModal');
+        }
+
+        function deletePackage(index) {
+            const pkg = packageData[index];
+            if (!pkg) {
+                showToast('Package not found', 'error');
+                return;
+            }
+            if (!confirm(`Delete package '${pkg.name}'?`)) return;
+            packageData.splice(index, 1);
+            savePackages();
+            renderPackageList();
+            showToast(`Package '${pkg.name}' deleted`, 'success');
+        }
+
+        function loadTransactions() {
+            try {
+                const saved = localStorage.getItem('bookingTransactions');
+                if (saved) transactionData = JSON.parse(saved);
+            } catch {
+                transactionData = [];
+            }
+            renderTransactionList();
+        }
+
+        function saveTransactions() {
+            localStorage.setItem('bookingTransactions', JSON.stringify(transactionData));
+        }
+
+        function renderTransactionList() {
+            if (!transactionData.length) {
+                transactionList.innerHTML = `<div class="no-results"><i class="fas fa-receipt"></i><h3>No bookings yet</h3><p>Bookings will appear here once created.</p></div>`;
+                return;
+            }
+            let html = `<div class="table-wrapper"><table><thead><tr><th>Date</th><th>Patient</th><th>Phone</th><th>Email</th><th>Item</th><th>Price</th><th>Time</th><th>Status</th><th>Action</th></tr></thead><tbody>`;
+            transactionData.forEach((tx, index) => {
+                const statusClass = tx.status === 'Cancelled' ? 'status-badge cancelled' : 'status-badge confirmed';
+                const actionButton = tx.status === 'Cancelled'
+                    ? '<span class="status-text">Cancelled</span>'
+                    : `<button class="btn btn-danger btn-sm" onclick="cancelBooking(${index})">Cancel</button>`;
+
+                html += `
+                    <tr>
+                        <td>${tx.date}</td>
+                        <td>${tx.patientName}</td>
+                        <td>${tx.phone}</td>
+                        <td>${tx.email}</td>
+                        <td><strong>${tx.itemType}</strong>: ${tx.itemName}</td>
+                        <td class="price">${formatPrice(tx.price)}</td>
+                        <td>${tx.preferredTime}</td>
+                        <td><span class="${statusClass}">${tx.status}</span></td>
+                        <td>${actionButton}</td>
+                    </tr>
+                `;
+            });
+            html += `</tbody></table></div>`;
+            transactionList.innerHTML = html;
+        }
+
+        function cancelBooking(index) {
+            const tx = transactionData[index];
+            if (!tx) return;
+            if (!confirm(`Cancel booking for ${tx.patientName} (${tx.itemName})?`)) return;
+            tx.status = 'Cancelled';
+            saveTransactions();
+            renderTransactionList();
+            showToast('Booking cancelled successfully', 'success');
+        }
+
+        function exportTransactions() {
+            if (!transactionData.length) {
+                showToast('No bookings to export', 'error');
+                return;
+            }
+            let csv = 'Date,Patient Name,Phone,Email,Address,Preferred Time,Item Type,Item Name,Category,Price,Status,Notes\n';
+            transactionData.forEach(tx => {
+                csv += `"${tx.date}","${tx.patientName}","${tx.phone}","${tx.email}","${tx.address}","${tx.preferredTime}","${tx.itemType}","${tx.itemName}","${tx.category}","${tx.price}","${tx.status}","${tx.notes || ''}"\n`;
+            });
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `SVAJANA_bookings_${new Date().toISOString().slice(0,10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Bookings exported to CSV', 'success');
+        }
+
+        function openPackageModal() {
+            editingPackageIndex = null;
+            document.getElementById('packageModalTitle').textContent = 'Create Custom Package';
+            document.getElementById('packageSaveBtn').textContent = 'Save Package';
+            document.getElementById('packageName').value = '';
+            document.getElementById('packagePrice').value = '';
+            document.getElementById('packageTests').value = '';
+            document.getElementById('packageNotes').value = '';
+            openModal('packageModal');
+        }
+
+        function submitPackage() {
+            const name = document.getElementById('packageName').value.trim();
+            const price = document.getElementById('packagePrice').value.trim();
+            const tests = document.getElementById('packageTests').value.trim();
+            const notes = document.getElementById('packageNotes').value.trim();
+
+            if (!name || !price || !tests) {
+                showToast('Please enter package name, price and tests included', 'error');
+                return;
+            }
+
+            const packagePayload = {
+                name,
+                price: Number(price),
+                tests,
+                notes
+            };
+
+            if (editingPackageIndex !== null && editingPackageIndex >= 0 && editingPackageIndex < packageData.length) {
+                packageData[editingPackageIndex] = packagePayload;
+                showToast(`Package '${name}' updated`, 'success');
+            } else {
+                packageData.push(packagePayload);
+                showToast(`Package '${name}' saved locally`, 'success');
+            }
+
+            editingPackageIndex = null;
+            document.getElementById('packageModalTitle').textContent = 'Create Custom Package';
+            document.getElementById('packageSaveBtn').textContent = 'Save Package';
+            savePackages();
+            renderPackageList();
+            closeModal('packageModal');
+        }
+
+        function exportPackages() {
+            if (!packageData.length) {
+                showToast('No packages to export', 'error');
+                return;
+            }
+            let csv = 'Package Name,Price,Included Tests,Notes\n';
+            packageData.forEach(pkg => {
+                csv += `"${pkg.name}",${pkg.price},"${pkg.tests}","${pkg.notes || ''}"\n`;
+            });
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `SVAJANA_packages_${new Date().toISOString().slice(0,10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Packages exported to CSV', 'success');
+        }
+
+        function copyPackageText(index) {
+            const pkg = packageData[index];
+            if (!pkg) return;
+            const text = `Package: ${pkg.name}\nPrice: ${formatPrice(pkg.price)}\nTests: ${pkg.tests}\n${pkg.notes ? `Notes: ${pkg.notes}` : ''}`;
+            navigator.clipboard.writeText(text)
+                .then(() => showToast('Package copied to clipboard', 'success'))
+                .catch(() => showToast('Copy failed; please copy manually', 'error'));
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key === 'S') {
+                e.preventDefault();
+                showStatistics();
+            }
+            if (e.key === 'Escape') {
+                clearBtn.click();
+            }
+        });
+
+        // ============================================
+        // INITIALIZE
+        // ============================================
+        updateStats();
+        renderCategoryFilters();
+        performSearch();
+        loadPackages();
+        loadTransactions();
+        centreSelect.addEventListener('change', () => setCentre(centreSelect.value));
+        
+        console.log('✅ DOCTOR IN BOX - VISYS CLOUD TECHNOLOGY');
+        console.log('✅ SVAJANA Diagnostic Centre');
+        console.log(`✅ ${testData.length} tests loaded successfully`);
+    </script>
+
+</body>
+</html>

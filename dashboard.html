@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor In Box Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --bg: #eef2ff;
+            --surface: #ffffff;
+            --surface-strong: #f8fafc;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent: #1d4ed8;
+            --accent-soft: rgba(59, 130, 246, 0.12);
+            --success: #16a34a;
+            --warning: #f59e0b;
+            --danger: #dc2626;
+            --border: rgba(148, 163, 184, 0.2);
+            --shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.12), transparent 28%),
+                        radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.08), transparent 25%),
+                        linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+            color: var(--text-primary);
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        .page-shell {
+            width: min(1400px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 28px 0 64px;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .brand {
+            max-width: 760px;
+        }
+
+        .brand h1 {
+            font-size: clamp(2.2rem, 2vw, 3rem);
+            letter-spacing: -0.04em;
+            margin-bottom: 12px;
+            line-height: 1.05;
+        }
+
+        .brand p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.75;
+            max-width: 42rem;
+        }
+
+        .topbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .topbar-actions .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 999px;
+            background: #eff6ff;
+            color: #1e3a8a;
+            font-weight: 600;
+            box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.15);
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .button-group .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            font-weight: 600;
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .button-group .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-secondary { background: #eef2ff; color: var(--accent); border-color: rgba(59, 130, 246, 0.2); }
+
+        .hero-badge {
+            display: inline-flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 16px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            color: #1e3a8a;
+            background: #dbeafe;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .dashboard-body {
+            display: grid;
+            gap: 24px;
+            grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.8fr);
+        }
+
+        .summary-grid {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        }
+
+        .metric-card,
+        .chart-card,
+        .info-card,
+        .table-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            padding: 24px;
+        }
+
+        .metric-card {
+            display: grid;
+            gap: 10px;
+            min-height: 140px;
+        }
+
+        .metric-card .heading {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .metric-card .number {
+            font-size: clamp(2rem, 2.5vw, 2.75rem);
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .metric-card .hint {
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .dashboard-main {
+            display: grid;
+            gap: 24px;
+        }
+
+        .chart-grid {
+            display: grid;
+            gap: 24px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .chart-card h2,
+        .info-card h2,
+        .table-card h2 {
+            font-size: 1.1rem;
+            margin-bottom: 18px;
+            color: var(--text-primary);
+        }
+
+        .chart-card canvas {
+            width: 100% !important;
+            height: 320px !important;
+        }
+
+        .info-card {
+            display: grid;
+            gap: 18px;
+        }
+
+        .info-card .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            border-radius: 18px;
+            background: var(--surface-strong);
+        }
+
+        .info-card .info-row strong {
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+
+        .info-card .label {
+            color: #475569;
+        }
+
+        .table-card table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .table-card th,
+        .table-card td {
+            text-align: left;
+            padding: 14px 12px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        .table-card th {
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .table-card tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-card .badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            padding: 6px 12px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .table-card .muted {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .no-data {
+            padding: 32px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .footer {
+            margin-top: 28px;
+            padding: 18px 24px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: #475569;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-body { grid-template-columns: 1fr; }
+            .chart-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <div class="brand">
+                <span class="hero-badge"><i class="fas fa-stethoscope"></i> Diagnostics Intelligence</span>
+                <h1>Doctor In Box Dashboard</h1>
+                <p>Modern analytics for your diagnostic booking workflow. Track test coverage, pricing distribution, centre performance, and booking revenue in one polished dashboard.</p>
+            </div>
+            <div class="topbar-actions">
+                <div class="status-pill" id="dashboardStatus">Loading data...</div>
+                <div class="button-group">
+                    <a href="index.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back to Search</a>
+                    <a href="#summaryCards" class="btn btn-primary"><i class="fas fa-chart-pie"></i> View Insights</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="summary-grid" id="summaryCards"></section>
+
+        <div class="dashboard-body">
+            <div class="dashboard-main">
+                <div class="chart-grid">
+                    <div class="chart-card">
+                        <h2>Test Category Distribution</h2>
+                        <canvas id="categoryPie"></canvas>
+                        <p class="small-note">Distribution of available tests by category reveals where most diagnostics are concentrated.</p>
+                    </div>
+                    <div class="chart-card">
+                        <h2>Price Range Highlights</h2>
+                        <canvas id="priceBar"></canvas>
+                        <p class="small-note">Top low-cost and high-cost tests help highlight pricing opportunities.</p>
+                    </div>
+                    <div class="chart-card">
+                        <h2>Booking Volume Trend</h2>
+                        <canvas id="bookingLine"></canvas>
+                        <p class="small-note">Track daily booking volume and activity across recent days.</p>
+                    </div>
+                    <div class="chart-card">
+                        <h2>Revenue Trend</h2>
+                        <canvas id="revenueLine"></canvas>
+                        <p class="small-note">Booking revenue over time gives a clear view of income momentum.</p>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <h2>Recent Booking Summary</h2>
+                    <div id="bookingSummary"></div>
+                </div>
+            </div>
+
+            <aside class="info-card">
+                <h2>Quick Insights</h2>
+                <div class="info-row">
+                    <div>
+                        <div class="label">Average Booking Price</div>
+                        <strong id="averageBookingPrice">₹0</strong>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div>
+                        <div class="label">Top Centre</div>
+                        <strong id="topCentre">N/A</strong>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div>
+                        <div class="label">Most Booked Item</div>
+                        <strong id="topBookedItem">N/A</strong>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div>
+                        <div class="label">Highest Booking Value</div>
+                        <strong id="highestBookingValue">₹0</strong>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div>
+                        <div class="label">Booking Revenue</div>
+                        <strong id="totalRevenue">₹0</strong>
+                    </div>
+                </div>
+                <div class="table-card" style="margin-top: 0; padding: 20px;">
+                    <h2>Centre Breakdown</h2>
+                    <div id="centreBreakdown"></div>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="footer">
+            <span>Doctor In Box Dashboard • Powered by Visys Cloud Technology</span>
+            <span>Data from Excel test catalog and local bookings.</span>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="data.js"></script>
+    <script>
+        const bookingData = JSON.parse(localStorage.getItem('bookingTransactions') || '[]');
+        const packageCount = JSON.parse(localStorage.getItem('customPackages') || '[]').length;
+        const distinctCategories = [...new Set(testData.map(item => item.category))];
+        const prices = testData.map(item => item.price).filter(v => !isNaN(v));
+        const avgPrice = prices.length ? (prices.reduce((a,b)=>a+b,0)/prices.length).toFixed(0) : 0;
+        const minPrice = prices.length ? Math.min(...prices) : 0;
+        const maxPrice = prices.length ? Math.max(...prices) : 0;
+
+        const categoryCounts = testData.reduce((acc, item) => {
+            acc[item.category] = (acc[item.category] || 0) + 1;
+            return acc;
+        }, {});
+
+        const topCategories = Object.entries(categoryCounts)
+            .sort((a,b)=>b[1]-a[1])
+            .slice(0, 10);
+
+        const sortedTests = [...testData].sort((a,b)=>a.price - b.price);
+        const cheapest = sortedTests.slice(0, 5);
+        const expensive = sortedTests.slice(-5).reverse();
+
+        const bookingByDate = bookingData.reduce((acc, tx) => {
+            const key = new Date(tx.date).toLocaleDateString('en-IN');
+            acc[key] = (acc[key] || 0) + 1;
+            return acc;
+        }, {});
+        const revenueByDate = bookingData.reduce((acc, tx) => {
+            const key = new Date(tx.date).toLocaleDateString('en-IN');
+            acc[key] = (acc[key] || 0) + tx.price;
+            return acc;
+        }, {});
+
+        const dateLabels = Object.keys(bookingByDate).sort((a,b)=>new Date(a)-new Date(b));
+        const bookingCounts = dateLabels.map(date => bookingByDate[date]);
+        const revenueValues = dateLabels.map(date => revenueByDate[date]);
+
+        const totalRevenue = bookingData.reduce((sum, tx) => sum + tx.price, 0);
+        const averageBookingPrice = bookingData.length ? (totalRevenue / bookingData.length).toFixed(0) : 0;
+        const bookingsByItem = bookingData.reduce((acc, tx) => {
+            const key = `${tx.itemType}: ${tx.itemName}`;
+            acc[key] = (acc[key] || 0) + 1;
+            return acc;
+        }, {});
+        const highestBookingItem = Object.entries(bookingsByItem).sort((a,b)=>b[1]-a[1])[0] || ['N/A', 0];
+
+        const centreCounts = bookingData.reduce((acc, tx) => {
+            const centre = tx.centre || 'Unknown Centre';
+            acc[centre] = (acc[centre] || 0) + 1;
+            return acc;
+        }, {});
+        const centreBreakdown = Object.entries(centreCounts).sort((a,b)=>b[1]-a[1]);
+        const topCentre = centreBreakdown[0] ? centreBreakdown[0][0] : 'N/A';
+
+        const summaryCards = document.getElementById('summaryCards');
+        summaryCards.innerHTML = `
+            <div class="metric-card">
+                <div class="heading">Total Tests</div>
+                <div class="number">${testData.length}</div>
+                <div class="hint">Number of available tests loaded from the Excel catalog.</div>
+            </div>
+            <div class="metric-card">
+                <div class="heading">Categories</div>
+                <div class="number">${distinctCategories.length}</div>
+                <div class="hint">Distinct diagnostic categories in the dataset.</div>
+            </div>
+            <div class="metric-card">
+                <div class="heading">Avg Test Price</div>
+                <div class="number">₹${Number(avgPrice).toLocaleString()}</div>
+                <div class="hint">Average test price across the full catalog.</div>
+            </div>
+            <div class="metric-card">
+                <div class="heading">Bookings</div>
+                <div class="number">${bookingData.length}</div>
+                <div class="hint">Saved bookings available in the dashboard.</div>
+            </div>
+            <div class="metric-card">
+                <div class="heading">Total Booking Value</div>
+                <div class="number">₹${totalRevenue.toLocaleString()}</div>
+                <div class="hint">Aggregate value of all stored booking transactions.</div>
+            </div>
+            <div class="metric-card">
+                <div class="heading">Custom Packages</div>
+                <div class="number">${packageCount}</div>
+                <div class="hint">Saved booking package templates ready for use.</div>
+            </div>
+        `;
+
+        document.getElementById('dashboardStatus').textContent = bookingData.length
+            ? `Bookings: ${bookingData.length} • Revenue: ₹${totalRevenue.toLocaleString()}`
+            : 'No bookings yet';
+
+        function createChart(canvasId, config) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            return new Chart(ctx, config);
+        }
+
+        if (topCategories.length) {
+            createChart('categoryPie', {
+                type: 'doughnut',
+                data: {
+                    labels: topCategories.map(([category]) => category),
+                    datasets: [{
+                        data: topCategories.map(([, count]) => count),
+                        backgroundColor: ['#2563eb', '#3b82f6', '#0ea5e9', '#22c55e', '#f59e0b', '#ef4444', '#8b5cf6', '#6366f1', '#14b8a6', '#f97316'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, padding: 16 } },
+                        tooltip: { callbacks: { label: context => `${context.label}: ${context.parsed}` } }
+                    }
+                }
+            });
+        } else {
+            document.getElementById('categoryPie').parentElement.innerHTML = '<div class="no-data">No category data available.</div>';
+        }
+
+        const priceLabels = [...cheapest.map(item => item.name), ...expensive.map(item => item.name)];
+        const priceValues = [...cheapest.map(item => item.price), ...expensive.map(item => item.price)];
+        createChart('priceBar', {
+            type: 'bar',
+            data: {
+                labels: priceLabels,
+                datasets: [{
+                    label: 'Price (₹)',
+                    data: priceValues,
+                    backgroundColor: priceValues.map(price => price === maxPrice ? '#dc2626' : (price === minPrice ? '#16a34a' : '#2563eb'))
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => `₹${ctx.parsed.x.toLocaleString()}` } } },
+                scales: { x: { beginAtZero: true, ticks: { callback: value => `₹${value}` } } }
+            }
+        });
+
+        if (dateLabels.length) {
+            createChart('bookingLine', {
+                type: 'line',
+                data: {
+                    labels: dateLabels,
+                    datasets: [{
+                        label: 'Bookings',
+                        data: bookingCounts,
+                        borderColor: '#2563eb',
+                        backgroundColor: 'rgba(37, 99, 235, 0.12)',
+                        tension: 0.28,
+                        fill: true,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#2563eb'
+                    }]
+                },
+                options: {
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+                }
+            });
+
+            createChart('revenueLine', {
+                type: 'line',
+                data: {
+                    labels: dateLabels,
+                    datasets: [{
+                        label: 'Revenue',
+                        data: revenueValues,
+                        borderColor: '#16a34a',
+                        backgroundColor: 'rgba(22, 163, 74, 0.16)',
+                        tension: 0.28,
+                        fill: true,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#16a34a'
+                    }]
+                },
+                options: {
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, ticks: { callback: value => `₹${value.toLocaleString()}` } } }
+                }
+            });
+        } else {
+            document.getElementById('bookingLine').parentElement.innerHTML = '<div class="no-data">No booking dates available.</div>';
+            document.getElementById('revenueLine').parentElement.innerHTML = '<div class="no-data">No revenue data available.</div>';
+        }
+
+        const bookingSummary = document.getElementById('bookingSummary');
+        const topBookingName = highestBookingItem[0] !== 'N/A' ? `${highestBookingItem[0]} (${highestBookingItem[1]} bookings)` : 'N/A';
+
+        if (bookingData.length) {
+            bookingSummary.innerHTML = `
+                <div class="info-row">
+                    <div class="label">Total bookings</div>
+                    <strong>${bookingData.length}</strong>
+                </div>
+                <div class="info-row">
+                    <div class="label">Highest booking value</div>
+                    <strong>₹${Math.max(...bookingData.map(tx => tx.price)).toLocaleString()}</strong>
+                </div>
+                <div class="info-row">
+                    <div class="label">Lowest booking value</div>
+                    <strong>₹${Math.min(...bookingData.map(tx => tx.price)).toLocaleString()}</strong>
+                </div>
+                <div class="info-row">
+                    <div class="label">Most booked item</div>
+                    <strong>${topBookingName}</strong>
+                </div>
+                <div class="info-row">
+                    <div class="label">Average booking price</div>
+                    <strong>₹${Number(averageBookingPrice).toLocaleString()}</strong>
+                </div>
+            `;
+        } else {
+            bookingSummary.innerHTML = '<div class="no-data">No booking transactions saved yet. Create bookings from the main page to populate dashboard charts.</div>';
+        }
+
+        document.getElementById('averageBookingPrice').textContent = bookingData.length ? `₹${Number(averageBookingPrice).toLocaleString()}` : '₹0';
+        document.getElementById('topCentre').textContent = topCentre;
+        document.getElementById('topBookedItem').textContent = topBookingName;
+        document.getElementById('highestBookingValue').textContent = bookingData.length ? `₹${Math.max(...bookingData.map(tx => tx.price)).toLocaleString()}` : '₹0';
+        document.getElementById('totalRevenue').textContent = `₹${totalRevenue.toLocaleString()}`;
+
+        const centreBreakdownEl = document.getElementById('centreBreakdown');
+        if (centreBreakdown.length) {
+            centreBreakdownEl.innerHTML = `<table><thead><tr><th>Centre</th><th>Bookings</th></tr></thead><tbody>${centreBreakdown.map(([centre, count]) => `
+                <tr><td>${centre}</td><td><span class="badge">${count}</span></td></tr>
+            `).join('')}</tbody></table>`;
+        } else {
+            centreBreakdownEl.innerHTML = '<div class="no-data">No centre booking data available.</div>';
+        }
+    </script>
+</body>
+</html>
